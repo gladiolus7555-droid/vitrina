@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Полезные сервисы и проекты</title>
+<style>
+  :root {
+    --bg-top: #071921;
+    --bg-mid: #0c2b33;
+    --bg-bot: #06131a;
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.14);
+    --gold: #f5c451;
+    --gold-soft: rgba(245, 196, 81, 0.18);
+    --text-main: #f4f8f9;
+    --text-muted: #a6c0c7;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: radial-gradient(circle at 20% 0%, #13444d 0%, var(--bg-top) 45%, var(--bg-bot) 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 28px 16px 40px;
+    position: relative;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    top: -120px;
+    right: -100px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(245, 196, 81, 0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .container {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 1;
+  }
+  .header {
+    text-align: center;
+    padding: 8px 4px 10px;
+  }
+  .avatar-badge {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 14px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #1b5e63 0%, #0e353d 100%);
+    border: 1px solid rgba(245, 196, 81, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  }
+  .header h1 {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+    color: #ffffff;
+  }
+  .header p {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--text-main);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 16px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+    position: relative;
+  }
+  .card:hover, .card:active {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  }
+  .card.featured {
+    background: linear-gradient(135deg, rgba(245, 196, 81, 0.16) 0%, rgba(22, 78, 82, 0.45) 100%);
+    border: 1.5px solid rgba(245, 196, 81, 0.65);
+    box-shadow: 0 10px 30px rgba(245, 196, 81, 0.14);
+  }
+  .card.featured:hover {
+    border-color: var(--gold);
+  }
+  .badge {
+    position: absolute;
+    top: -10px;
+    right: 16px;
+    background: linear-gradient(90deg, #f5c451 0%, #ffdf85 100%);
+    color: #161c1e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  }
+  .icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .card.featured .icon-box {
+    background: var(--gold-soft);
+    border-color: rgba(245, 196, 81, 0.4);
+  }
+  .card-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+  .card-desc {
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--text-muted);
+  }
+  .arrow {
+    font-size: 18px;
+    color: var(--gold);
+    opacity: 0.85;
+    flex-shrink: 0;
+  }
+  .footer-actions {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .share-btn {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(245, 196, 81, 0.4);
+    background: rgba(245, 196, 81, 0.12);
+    color: #ffe7a3;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.15s ease;
+  }
+  .share-btn:hover {
+    background: rgba(245, 196, 81, 0.22);
+  }
+  .share-btn:active {
+    transform: scale(0.98);
+  }
+  .toast {
+    font-size: 13px;
+    color: #7ee8a2;
+    min-height: 18px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .toast.show {
+    opacity: 1;
+  }
+  .note {
+    font-size: 12px;
+    color: rgba(166, 192, 199, 0.65);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="avatar-badge">🧭</div>
+      <h1>Полезные сервисы</h1>
+      <p>Бесплатные онлайн-инструменты без регистрации — открываются прямо в браузере за секунду</p>
+    </div>
+
+    <div class="cards">
+      <a class="card featured" href="https://goo.su/OL4Oa" target="_blank" rel="noopener">
+        <span class="badge">Хит к 2027</span>
+        <div class="icon-box">🎄</div>
+        <div class="card-body">
+          <div class="card-title">Новогоднее колесо 2027</div>
+          <div class="card-desc">Крути барабан и узнай, какой главный подарок ждёт тебя в новом году</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+
+      <a class="card" href="https://goo.su/USG5bWU" target="_blank" rel="noopener">
+        <div class="icon-box">🛡️</div>
+        <div class="card-body">
+          <div class="card-title">Тренажёр бдительности</div>
+          <div class="card-desc">Проверка подозрительных СМС и ссылок + памятка защиты для родителей</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+
+      <a class="card" href="https://goo.su/6kGglQ" target="_blank" rel="noopener">
+        <div class="icon-box">🎯</div>
+        <div class="card-body">
+          <div class="card-title">Примерочная профессий</div>
+          <div class="card-desc">Быстрый интерактивный подбор дела по душе для взрослых и подростков</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+
+      <a class="card" href="https://goo.su/VnRuKD" target="_blank" rel="noopener">
+        <div class="icon-box">✨</div>
+        <div class="card-body">
+          <div class="card-title">Звёздный барометр</div>
+          <div class="card-desc">Лёгкий персональный прогноз и правильный настрой на сегодняшний день</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+    </div>
+
+    <div class="footer-actions">
+      <button class="share-btn" id="shareBtn">📤 Поделиться витриной с друзьями</button>
+      <div class="toast" id="toast">Ссылка скопирована! Отправь друзьям в чат 👍</div>
+      <div class="note">Все сервисы работают бесплатно и без регистрации</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("shareBtn").addEventListener("click", function() {
+      const url = window.location.href;
+      const text = "Держи подборку классных бесплатных онлайн-сервисов и новогоднее колесо на 2027 год: " + url;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showToast).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+      function fallbackCopy() {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast();
+      }
+      function showToast() {
+        const t = document.getElementById("toast");
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 3000);
+      }
+    });
+  </script>
+</body>
+</html>
