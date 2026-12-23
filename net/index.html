@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конструктор вежливого «Нет» — готовые ответы в 1 клик</title>
+  <style>
+    :root {
+      --bg: #0b1120; --card: #131c31; --card-hover: #192540;
+      --border: #243252; --accent: #f59e0b; --accent-soft: rgba(245, 158, 11, 0.14);
+      --text: #f1f5f9; --muted: #94a3b8; --success: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #17233f 0%, var(--bg) 65%);
+      color: var(--text); min-height: 100vh; padding: 20px 14px 48px; line-height: 1.5;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    .badge {
+      display: inline-block; background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.04em; padding: 4px 12px; border-radius: 999px;
+      margin-bottom: 10px; text-transform: uppercase;
+    }
+    h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 15px; max-width: 520px; margin: 0 auto; }
+    .section-label {
+      font-size: 13px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted); margin: 20px 0 10px;
+    }
+    .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .chip {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 11px 12px; border-radius: 12px; font-size: 14px; font-weight: 600;
+      cursor: pointer; text-align: left; transition: all 0.18s ease;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .chip:hover { background: var(--card-hover); border-color: #3b4f7a; }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: #fde68a; }
+    .tones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .tone-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 10px 8px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      cursor: pointer; text-align: center; transition: all 0.18s ease;
+    }
+    .tone-btn:hover { color: var(--text); background: var(--card-hover); }
+    .tone-btn.active { background: var(--accent); border-color: var(--accent); color: #0b1120; }
+    .results { margin-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .phrase-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; transition: border-color 0.2s ease;
+    }
+    .phrase-card:hover { border-color: #3b5280; }
+    .phrase-text { font-size: 16px; color: var(--text); margin-bottom: 12px; }
+    .card-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .hint { font-size: 12px; color: var(--muted); }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border);
+      color: var(--text); padding: 8px 14px; border-radius: 10px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: all 0.18s ease; white-space: nowrap;
+    }
+    .copy-btn:hover { background: var(--accent); border-color: var(--accent); color: #0b1120; }
+    .copy-btn.copied { background: var(--success); border-color: var(--success); color: #052e16; }
+    .share-box {
+      margin-top: 26px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(30, 41, 59, 0.7));
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 16px; padding: 16px; text-align: center;
+    }
+    .share-box p { font-size: 14px; color: #e2e8f0; margin-bottom: 12px; }
+    .share-btn {
+      background: var(--accent); color: #0b1120; border: none;
+      padding: 11px 18px; border-radius: 12px; font-size: 14px;
+      font-weight: 800; cursor: pointer; transition: opacity 0.15s ease;
+    }
+    .share-btn:hover { opacity: 0.92; }
+    footer {
+      margin-top: 28px; text-align: center; font-size: 13px;
+      color: var(--muted); display: flex; flex-direction: column; gap: 8px;
+    }
+    footer a { color: #fbbf24; text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 460px) {
+      h1 { font-size: 22px; }
+      .tones { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">Защита личных границ</div>
+      <h1>Конструктор вежливого «Нет»</h1>
+      <p class="sub">Выберите ситуацию и подходящий тон — нажмите на кнопку, чтобы за секунду скопировать готовый ответ без ссор и чувства вины.</p>
+    </header>
+    <div class="section-label">1. В какой ситуации нужно отказать?</div>
+    <div class="chips" id="situations"></div>
+    <div class="section-label">2. Выберите интонацию</div>
+    <div class="tones" id="tones">
+      <button class="tone-btn active" data-tone="soft">🌿 Мягко и тепло</button>
+      <button class="tone-btn" data-tone="firm">🛡️ Твёрдо и по делу</button>
+      <button class="tone-btn" data-tone="humor">😄 С лёгким юмором</button>
+    </div>
+    <div class="section-label">3. Готовые формулировки (нажмите, чтобы скопировать)</div>
+    <div class="results" id="results"></div>
+    <div class="share-box">
+      <p>Полезная шпаргалка? Отправьте её друзьям или в рабочий чат — пусть тоже берегут свои нервы и время.</p>
+      <button class="share-btn" id="shareAppBtn">📲 Поделиться ссылкой на витрину</button>
+    </div>
+    <footer>
+      <div>← <a href="https://goo.su/CCj08" target="_blank" rel="noopener">Все бесплатные мини-приложения нашей витрины</a></div>
+      <div>📖 Читать книгу «Спираль творения»: <a href="https://author.today/work/705611" target="_blank" rel="noopener">Author.Today</a> · <a href="https://t.me/podborka_prof" target="_blank" rel="noopener">Telegram</a></div>
+    </footer>
+  </div>
+  <script>
+    const DATA = [
+      {
+        id: "money", icon: "💸", title: "Просят в долг",
+        phrases: {
+          soft: [
+            { text: "Очень хочу тебя поддержать, но сейчас все свободные деньги жёстко расписаны под обязательные платежи — выручить суммой не смогу.", note: "Без оправданий и лишних цифр" },
+            { text: "Прости, пожалуйста, у меня сейчас финансовый лимит закрыт, свободного резерва совсем нет. Надеюсь, вопрос скоро решится!", note: "Тёплый и спокойный отказ" },
+            { text: "Я бы с радостью помог, если бы была возможность, но сейчас сам живу впритык по бюджету. Не обижайся.", note: "Для близких и знакомых" }
+          ],
+          firm: [
+            { text: "У меня принципиальное правило — не давать и не брать деньги в долг, чтобы не портить отношения. Выручить не смогу.", note: "Закрывает тему раз и навсегда" },
+            { text: "К сожалению, сейчас я не располагаю свободной суммой для займа. Желаю поскорее закрыть этот вопрос.", note: "Коротко и деловито" },
+            { text: "Мои средства сейчас заморожены в обязательствах, поэтому в долг дать не получится.", note: "Чёткая граница без споров" }
+          ],
+          humor: [
+            { text: "Я бы и рад побыть банком, но мой внутренний центробанк сейчас ввёл санкции даже против меня самого!", note: "Снимает неловкость улыбкой" },
+            { text: "Мой кошелёк сейчас на строгой диете — до зарплаты питается исключительно воздухом и оптимизмом.", note: "Лёгкий дружеский тон" },
+            { text: "Слушай, сам сейчас ищу того, кто усыновит меня до конца месяца! Так что финансово пас.", note: "Для приятелей" }
+          ]
+        }
+      },
+      {
+        id: "work", icon: "💼", title: "Чужая работа / переработки",
+        phrases: {
+          soft: [
+            { text: "Спасибо, что обратился ко мне, но у меня сейчас плотная загрузка по текущим задачам — боюсь, не смогу сделать это качественно.", note: "Акцент на качестве основной работы" },
+            { text: "Я бы с удовольствием подключился, но сегодня мой график расписан по минутам. Попробуй, пожалуйста, уточнить у других ребят.", note: "Вежливое перенаправление" },
+            { text: "Сейчас все силы уходят на закрытие моего проекта в срок, поэтому взять дополнительную задачу физически не успею.", note: "Спокойный рабочий тон" }
+          ],
+          firm: [
+            { text: "Сейчас в приоритете текущие задачи, которые нужно сдать в срок. Если мы берём эту задачу, какую из действующих мне нужно сдвинуть?", note: "Переводит вопрос в плоскость приоритетов" },
+            { text: "Эта задача выходит за рамки моего текущего плана и загрузки, поэтому взять её в работу не смогу.", note: "Чётко и профессионально" },
+            { text: "В нерабочее время я не на связи по новым задачам — смогу посмотреть этот вопрос только в начале следующего рабочего дня.", note: "Защита личного времени" }
+          ],
+          humor: [
+            { text: "Если я возьму ещё и эту задачу, мне придётся официально клонировать себя — а бюджет на второго сотрудника мы ещё не утвердили!", note: "Для адекватных коллег" },
+            { text: "Мой процессор сегодня уже загружен на 100% — если открыть ещё одну вкладку, он просто уйдёт в перезагрузку.", note: "Разряжает рабочий аврал" },
+            { text: "Я бы помог, но в сутках, к сожалению, так и не добавили 25-й час, а жаль!", note: "Коротко и по-доброму" }
+          ]
+        }
+      },
+      {
+        id: "invite", icon: "🎉", title: "Зовут туда, куда не хочется",
+        phrases: {
+          soft: [
+            { text: "Спасибо огромное за приглашение, мне очень приятно! Но в эти выходные мне жизненно необходимо побыть дома и выдохнуть. Хорошо вам посидеть!", note: "Честно и без придуманных болезней" },
+            { text: "Очень ценю, что позвали, но на этот вечер у меня уже есть свои планы. Обязательно увидимся в другой раз!", note: "Классика без лишних деталей" },
+            { text: "Спасибо, что помните обо мне! Сейчас накопилась усталость, хочется провести вечер в тишине. Отличного вам отдыха!", note: "Тёплая благодарность за приглашение" }
+          ],
+          firm: [
+            { text: "Спасибо за приглашение, но я не смогу присоединиться. Желаю отлично провести время!", note: "Лаконично и без оправданий" },
+            { text: "Благодарю, что позвали, однако этот формат мне сейчас не подходит. Буду рад пообщаться в другой обстановке.", note: "Честная позиция" },
+            { text: "На эти даты у меня уже запланированы личные дела, поэтому прийти не получится.", note: "Твёрдо и вежливо" }
+          ],
+          humor: [
+            { text: "Спасибо за приглашение! Но моя социальная батарейка сегодня села до 1%, срочно ставлю себя на ночную зарядку.", note: "Понятно каждому интроверту" },
+            { text: "Душой я с вами, а вот телом сегодня официально забронирован диваном и пледом!", note: "Тёплая самоирония" },
+            { text: "Если я сегодня выйду из дома, кот подаст на меня в суд за прогулы. Передавайте всем привет!", note: "Для компании друзей" }
+          ]
+        }
+      },
+      {
+        id: "free", icon: "🛠️", title: "Просят сделать бесплатно",
+        phrases: {
+          soft: [
+            { text: "Мне очень приятно, что ты ценишь мой опыт! Сейчас у меня плотная очередь из платных заказов, поэтому бесплатно взяться, увы, не смогу.", note: "Напоминает о ценности вашего труда" },
+            { text: "Я с радостью подскажу тебе пару полезных ссылок, где можно разобраться самому, но полноценно сделать работу сейчас нет времени.", note: "Помощь без ущерба для себя" },
+            { text: "Прости, пожалуйста, я сейчас беру проекты только на стандартных рабочих условиях — свободного времени на волонтёрство совсем не осталось.", note: "Мягко обозначили границу" }
+          ],
+          firm: [
+            { text: "Это моя основная работа, и я выполняю такие задачи только на платной основе. Если актуально — могу прислать прайс и сроки.", note: "Деловой перевод в заказ" },
+            { text: "К сожалению, я не делаю подобные проекты бесплатно, даже для знакомых — иначе не останется времени на основную работу.", note: "Честно и без обид" },
+            { text: "Могу провести для тебя короткую консультацию по стандартному тарифу, чтобы ты дальше сделал всё сам.", note: "Конструктивная альтернатива" }
+          ],
+          humor: [
+            { text: "Я бы с радостью, но в продуктовом магазине на кассе, к сожалению, до сих пор не принимают оплату словом «спасибо»!", note: "Точно и без злости" },
+            { text: "Дружба — святое, но мой ноутбук работает исключительно на электричестве и коммерческих заказах!", note: "Лёгкий перевод в шутку" },
+            { text: "За «по-братски» я могу от души пожелать удачи, а вот руками поработать — это уже по прайсу!", note: "Для приятелей" }
+          ]
+        }
+      },
+      {
+        id: "sales", icon: "📞", title: "Навязчивая реклама / услуги",
+        phrases: {
+          soft: [
+            { text: "Спасибо за предложение, но для меня это сейчас совсем не актуально. Всего доброго!", note: "Вежливое завершение разговора" },
+            { text: "Благодарю, я уже пользуюсь проверенным решением и менять его не планирую. Хорошего дня!", note: "Снимает дальнейшие уговоры" },
+            { text: "Спасибо, не нужно — я привык сам искать услуги, когда возникает необходимость.", note: "Спокойно и уверенно" }
+          ],
+          firm: [
+            { text: "Мне это не интересно, пожалуйста, не тратьте своё и моё время. До свидания.", note: "Коротко и без пауз для возражений" },
+            { text: "Прошу исключить мой номер из вашей базы обзвона. Покупка не планируется.", note: "Чёткое требование" },
+            { text: "Спасибо, я не принимаю никаких предложений по телефону. Всего хорошего.", note: "Закрывает скрипт продавца" }
+          ],
+          humor: [
+            { text: "Спасибо, но мой бюджет на спонтанные покупки исчерпан до 2030 года!", note: "Обезоруживает менеджера" },
+            { text: "Я бы с радостью, но дал торжественную клятву ничего не покупать по телефону в этом году.", note: "С лёгкой улыбкой" },
+            { text: "Спасибо, у меня уже есть всё необходимое — даже лишнее есть, сам думаю, кому бы подарить!", note: "Разряжает звонок" }
+          ]
+        }
+      },
+      {
+        id: "advice", icon: "🗣️", title: "Непрошеные советы",
+        phrases: {
+          soft: [
+            { text: "Спасибо, что переживаешь за меня! Я услышал твою точку зрения, но в этой ситуации хочу поступить по-своему.", note: "Признаёт заботу, но оставляет решение за вами" },
+            { text: "Я понимаю, что ты желаешь мне добра, но мне важно самому пройти этот шаг и принять своё решение.", note: "Тёплая граница для родных" },
+            { text: "Спасибо за идею, я обязательно подумаю над этим, когда приду к этому этапу.", note: "Мягко закрывает спор" }
+          ],
+          firm: [
+            { text: "Спасибо за мнение, но я уже принял решение и менять его не планирую. Давай сменим тему.", note: "Чёткий стоп-сигнал" },
+            { text: "Я сам несу ответственность за этот выбор, поэтому советы мне сейчас не нужны.", note: "Взрослая, спокойная позиция" },
+            { text: "Давай договоримся: если мне понадобится помощь или взгляд со стороны, я обязательно сам тебя спрошу.", note: "Устанавливает правило на будущее" }
+          ],
+          humor: [
+            { text: "Спасибо! Обязательно запишу твой совет в папку «На случай, если мой собственный план с треском провалится»!", note: "Снимает напряжение шуткой" },
+            { text: "Я бы послушался, но тогда мне некого будет винить, кроме себя — а это самый ценный опыт!", note: "Философская самоирония" },
+            { text: "Принято! Но у меня сегодня день самостоятельных граблей — хочу наступить на них лично.", note: "Для близких друзей" }
+          ]
+        }
+      }
+    ];
+    let currentSituation = DATA[0].id;
+    let currentTone = "soft";
+    const situationsEl = document.getElementById("situations");
+    const resultsEl = document.getElementById("results");
+    const toneBtns = document.querySelectorAll(".tone-btn");
+    function renderSituations() {
+      situationsEl.innerHTML = DATA.map(item =>
+        `<button class="chip ${item.id === currentSituation ? "active" : ""}" data-id="${item.id}"><span>${item.icon}</span><span>${item.title}</span></button>`
+      ).join("");
+      situationsEl.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentSituation = btn.dataset.id;
+          renderSituations();
+          renderPhrases();
+        });
+      });
+    }
+    function renderPhrases() {
+      const item = DATA.find(d => d.id === currentSituation);
+      const list = item.phrases[currentTone];
+      resultsEl.innerHTML = list.map((p, idx) =>
+        `<div class="phrase-card"><div class="phrase-text">«${p.text}»</div><div class="card-actions"><span class="hint">${p.note}</span><button class="copy-btn" data-idx="${idx}">📋 Скопировать</button></div></div>`
+      ).join("");
+      resultsEl.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const text = list[btn.dataset.idx].text;
+          try { await navigator.clipboard.writeText(text); } catch (e) {
+            const ta = document.createElement("textarea");
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            document.execCommand("copy"); document.body.removeChild(ta);
+          }
+          const orig = btn.textContent;
+          btn.textContent = "✅ Скопировано!";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1800);
+        });
+      });
+    }
+    toneBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        toneBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTone = btn.dataset.tone;
+        renderPhrases();
+      });
+    });
+    document.getElementById("shareAppBtn").addEventListener("click", async () => {
+      const shareText = "Сохрани себе бесплатный «Конструктор вежливого Нет» — готовые фразы, чтобы отказывать без ссор и чувства вины: https://goo.su/CCj08";
+      const btn = document.getElementById("shareAppBtn");
+      try { await navigator.clipboard.writeText(shareText); } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = shareText; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+      }
+      btn.textContent = "✅ Ссылка и текст скопированы!";
+      setTimeout(() => { btn.textContent = "📲 Поделиться ссылкой на витрину"; }, 2200);
+    });
+    renderSituations();
+    renderPhrases();
+  </script>
+</body>
+</html>
