@@ -254,7 +254,7 @@
 <body>
   <main class="app">
     <div class="top-bar">
-      <a class="back-vitrina" href="https://goo.su">← Все сервисы</a>
+      <a class="back-vitrina" href="https://goo.su/CCj08">← Все сервисы</a>
       <span class="badge">МЕТОД РАЗВЕДЧИКА • 4 ВЕКТОРА</span>
     </div>
     <header>
@@ -273,7 +273,7 @@
     </div>
     <div id="stage"></div>
     <div class="footer-note">
-      Бесплатный навигатор решений • <a href="https://goo.su">Витрина полезных сервисов</a>
+      Бесплатный навигатор решений • <a href="https://goo.su/CCj08">Витрина полезных сервисов</a>
     </div>
   </main>
   <script>
@@ -335,3 +335,220 @@
         ]
       }
     ];
+    let currentStep = 0;
+    let userNote = "";
+    const answers = {};
+    const stage = document.getElementById("stage");
+    const progressWrap = document.getElementById("progressWrap");
+    const stepLabel = document.getElementById("stepLabel");
+    const stepPercent = document.getElementById("stepPercent");
+    const progressFill = document.getElementById("progressFill");
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function renderStep() {
+      stage.innerHTML = "";
+      progressWrap.style.display = "block";
+      const pct = Math.round(((currentStep + 1) / steps.length) * 100);
+      stepLabel.textContent = "Шаг " + (currentStep + 1) + " из " + steps.length;
+      stepPercent.textContent = pct + "%";
+      progressFill.style.width = pct + "%";
+
+      const step = steps[currentStep];
+      const chosen = answers[currentStep] ? answers[currentStep].id : "";
+
+      const card = el("div", "step-card");
+      card.appendChild(el("div", "sector-tag", step.sector));
+      card.appendChild(el("div", "step-title", step.title));
+      card.appendChild(el("div", "step-hint", step.hint));
+
+      let noteInput = null;
+      if (step.hasNote) {
+        noteInput = el("input", "note-input");
+        noteInput.type = "text";
+        noteInput.maxLength = 120;
+        noteInput.placeholder = "Необязательно: суть в 3–5 словах (напр.: «Зовут вложить 100 тыс.»)";
+        noteInput.value = userNote;
+        noteInput.addEventListener("input", function(e) { userNote = e.target.value; });
+        card.appendChild(noteInput);
+      }
+
+      const optsBox = el("div", "options");
+      step.options.forEach(function(opt) {
+        const btn = el("button", "opt-btn" + (chosen === opt.id ? " selected" : ""));
+        btn.type = "button";
+        btn.appendChild(el("div", "opt-emoji", opt.emoji));
+        const txt = el("div", "opt-text");
+        txt.appendChild(el("strong", "", opt.title));
+        txt.appendChild(el("span", "", opt.desc));
+        btn.appendChild(txt);
+
+        btn.addEventListener("click", function() {
+          if (noteInput) userNote = noteInput.value.trim();
+          answers[currentStep] = opt;
+          if (currentStep < steps.length - 1) {
+            currentStep++;
+            renderStep();
+          } else {
+            renderResult();
+          }
+        });
+        optsBox.appendChild(btn);
+      });
+      card.appendChild(optsBox);
+
+      const navRow = el("div", "nav-row");
+      const prevBtn = el("button", "btn-sec", "← Назад");
+      prevBtn.type = "button";
+      prevBtn.disabled = currentStep === 0;
+      prevBtn.addEventListener("click", function() {
+        if (currentStep > 0) {
+          currentStep--;
+          renderStep();
+        }
+      });
+      navRow.appendChild(prevBtn);
+
+      const tip = el("span", "", "Нажмите на подходящий вариант");
+      tip.style.fontSize = "12px";
+      tip.style.color = "var(--muted)";
+      navRow.appendChild(tip);
+
+      card.appendChild(navRow);
+      stage.appendChild(card);
+    }
+    function renderResult() {
+      stage.innerHTML = "";
+      progressWrap.style.display = "none";
+
+      const totalRisk = Object.values(answers).reduce(function(sum, item) { return sum + item.risk; }, 0);
+      const topic = answers[0].id;
+      const facts = answers[1].id;
+      const motive = answers[2].id;
+      const emotion = answers[3].id;
+      const price = answers[4].id;
+
+      let riskClass = "risk-low";
+      let riskTitle = "🟢 Низкий уровень угрозы: поле чистое";
+      let riskDesc = "Давления нет, факты понятны, а цена ошибки под контролем. Можно действовать спокойно, но 4-й ход разведчика всё равно улучшит ваши условия.";
+
+      if (totalRisk >= 8 || motive === "rush" || price === "fatal") {
+        riskClass = "risk-high";
+        riskTitle = "🔴 Высокий риск ловушки: включаем режим разведчика";
+        riskDesc = "Вас загоняют в узкий коридор «Да или Нет» при нехватке фактов или высокой цене ошибки. Прямое «Да» сейчас почти гарантированно приведёт к потерям.";
+      } else if (totalRisk >= 4) {
+        riskClass = "risk-mid";
+        riskTitle = "🟡 Жёлтый сектор: есть слепая зона";
+        riskDesc = "В ситуации смешались реальные возможности и скрытые риски (спешка, эмоции или пробелы в фактах). Не рубите сплеча — переведите игру на свои правила.";
+      }
+
+      const v1 = (totalRisk >= 8 || facts === "shifting" || price === "fatal")
+        ? "Сейчас это самый опасный путь: вы берёте на себя чужие риски вслепую, не имея твёрдых гарантий."
+        : "Рабочий вариант, если все договорённости зафиксированы письменно и вы заранее ограничили верхний потолок затрат.";
+
+      const v2 = (motive === "rush" || facts === "words" || emotion === "anger")
+        ? "Сильный защитный ход: вежливо закрыть дверь сейчас, чтобы сохранить ресурсы, нервы и свободу манёвра."
+        : "Имеет смысл только если вы нашли вариант заметно выгоднее и спокойнее текущего.";
+
+      let v3 = "Взять тактическую паузу на 24 часа и запросить недостающие факты в письменном виде. Кто играет честно — спокойно подождёт; кто расставил ловушку — сразу выдаст себя раздражением.";
+      if (emotion === "anger" || emotion === "tired") {
+        v3 = "Никаких решений сегодня: сначала остыть и выспаться. На эмоциях или усталости мозг видит только 20% картины — завтра утром решение будет совсем другим.";
+      }
+
+      let v4 = "Разделить шаг на микро-тест (10% суммы, пробный этап или короткий срок) и выставить встречное условие: «Я готов двигаться дальше, как только мы зафиксируем пункт X на бумаге». Вы перехватываете инициативу, не говоря ни «Да», ни «Нет».";
+      if (topic === "conflict") {
+        v4 = "Перевести спор из эмоций в конкретику: задать один спокойный уточняющий вопрос («Какой конкретный результат устроит обе стороны без ультиматумов?») и вернуть мяч на сторону собеседника.";
+      } else if (topic === "money") {
+        v4 = "Применить правило «холодной проверки»: взять паузу до завтра, перепроверить реквизиты и отзывы через независимый источник и предложить поэтапную оплату только после фактического результата.";
+      } else if (topic === "work") {
+        v4 = "Предложить пилотный тест-драйв на 1–2 недели с чёткими критериями и оплатой этапа. Так вы проверите партнёра в реальном деле, не связывая себе руки долгими обязательствами.";
+      }
+
+      let phrase = "«Спасибо за предложение. Мне нужно спокойно всё взвесить и сверить детали — вернусь с ответом завтра днём.»";
+      if (motive === "rush") {
+        phrase = "«Я никогда не принимаю серьёзные решения в спешке. Если вопрос требует ответа прямо сейчас — мой ответ нет. Если готовы подождать до завтра — обсудим спокойно.»";
+      } else if (facts === "words" || facts === "gaps" || facts === "shifting") {
+        phrase = "«Чтобы двигаться дальше, мне нужны точные условия и цифры в письменном виде. Пришлите их, пожалуйста, я изучу и дам ответ.»";
+      } else if (topic === "conflict") {
+        phrase = "«Я не готов решать этот вопрос на эмоциях. Давай сделаем паузу и вернёмся к разговору с холодной головой, когда оба сформулируем конкретные предложения.»";
+      }
+
+      const card = el("div", "step-card");
+
+      if (userNote) {
+        const noteBox = el("div", "user-topic-box");
+        const strong = el("strong", "", "Ваша ситуация: ");
+        noteBox.appendChild(strong);
+        noteBox.appendChild(document.createTextNode(userNote));
+        card.appendChild(noteBox);
+      }
+
+      const banner = el("div", "risk-banner " + riskClass);
+      banner.appendChild(el("div", "risk-title", riskTitle));
+      banner.appendChild(el("div", "risk-desc", riskDesc));
+      card.appendChild(banner);
+
+      const grid = el("div", "grid-4");
+      const vectors = [
+        { name: "1. Прямой ход («Да» в лоб)", pill: "Линейный путь", body: v1, hi: false },
+        { name: "2. Жёсткий отход («Нет»)", pill: "Защита", body: v2, hi: false },
+        { name: "3. Тактическая пауза и разведка", pill: "Проверка", body: v3, hi: false },
+        { name: "4. Ход разведчика (перехват)", pill: "ЛУЧШИЙ МАНЁВР", body: v4, hi: true }
+      ];
+
+      vectors.forEach(function(v) {
+        const vCard = el("div", "vector-card" + (v.hi ? " highlight" : ""));
+        const head = el("div", "vector-head");
+        head.appendChild(el("span", "vector-name", v.name));
+        head.appendChild(el("span", "vector-pill", v.pill));
+        vCard.appendChild(head);
+        vCard.appendChild(el("div", "vector-body", v.body));
+        grid.appendChild(vCard);
+      });
+      card.appendChild(grid);
+
+      const pBox = el("div", "phrase-box");
+      pBox.appendChild(el("div", "phrase-label", "Готовая фраза-пауза для ответа"));
+      pBox.appendChild(el("div", "phrase-text", phrase));
+
+      const copyBtn = el("button", "btn-primary", "📋 Скопировать фразу");
+      copyBtn.type = "button";
+      copyBtn.addEventListener("click", function() {
+        const cleanText = phrase.replace(/^«|»$/g, "");
+        navigator.clipboard.writeText(cleanText).then(function() {
+          copyBtn.textContent = "✅ Фраза скопирована!";
+          setTimeout(function() { copyBtn.textContent = "📋 Скопировать фразу"; }, 2000);
+        });
+      });
+      pBox.appendChild(copyBtn);
+      card.appendChild(pBox);
+
+      const navRow = el("div", "nav-row");
+      const restartBtn = el("button", "btn-sec", "🔄 Разобрать другую ситуацию");
+      restartBtn.type = "button";
+      restartBtn.addEventListener("click", function() {
+        currentStep = 0;
+        userNote = "";
+        Object.keys(answers).forEach(function(k) { delete answers[k]; });
+        renderStep();
+      });
+      navRow.appendChild(restartBtn);
+
+      const backLink = el("a", "btn-sec", "На витрину →");
+      backLink.href = "https://goo.su/CCj08";
+      backLink.style.textDecoration = "none";
+      navRow.appendChild(backLink);
+
+      card.appendChild(navRow);
+      stage.appendChild(card);
+    }
+
+    renderStep();
+  </script>
+</body>
+</html>
